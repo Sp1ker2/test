@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Тестовое видео</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .video-section {
+            margin-bottom: 30px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .error {
+            background: #fee;
+            border: 2px solid #fcc;
+            color: #c33;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #efe;
+            border: 2px solid #cfc;
+            color: #3c3;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .presets {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            padding: 6px 12px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>🎬 Тестовое видео</h1>
+                <a href="/" class="home-btn">🏠 На главную</a>
+            </header>
+
+            <div class="controls">
+                <div class="input-group">
+                    <label for="videoUrl">URL видео:</label>
+                    <input 
+                        type="text" 
+                        id="videoUrl" 
+                        placeholder="https://example.com/video.mp4"
+                        value=""
+                    >
+                    <div class="presets">
+                        <button class="preset-btn" onclick="loadPreset('local')">Локальный тест</button>
+                        <button class="preset-btn" onclick="loadPreset('api')">Через API</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="videoFormat">Формат:</label>
+                    <select id="videoFormat">
+                        <option value="mp4">MP4</option>
+                        <option value="webm">WebM</option>
+                        <option value="mkv">MKV</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="loadVideo()">
+                ▶ Загрузить видео
+            </button>
+
+            <div id="error" class="error hidden"></div>
+            <div id="success" class="success hidden"></div>
+
+            <div class="video-section">
+                <div class="video-wrapper">
+                    <video id="videoPlayer" controls>
+                        Ваш браузер не поддерживает воспроизведение видео.
+                    </video>
+                </div>
+            </div>
+
+            <div class="info" id="videoInfo">
+                <h3 style="margin-bottom: 15px; color: #333;">ℹ️ Информация о видео</h3>
+                <div class="info-item">
+                    <span>Источник:</span>
+                    <span id="infoSource">-</span>
+                </div>
+                <div class="info-item">
+                    <span>Длительность:</span>
+                    <span id="infoDuration">-</span>
+                </div>
+                <div class="info-item">
+                    <span>Разрешение:</span>
+                    <span id="infoResolution">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+        const videoPlayer = document.getElementById('videoPlayer');
+        const videoUrlInput = document.getElementById('videoUrl');
+
+        function showError(message) {
+            const errorEl = document.getElementById('error');
+            errorEl.textContent = '❌ ' + message;
+            errorEl.classList.remove('hidden');
+            setTimeout(() => errorEl.classList.add('hidden'), 5000);
+        }
+
+        function showSuccess(message) {
+            const successEl = document.getElementById('success');
+            successEl.textContent = '✅ ' + message;
+            successEl.classList.remove('hidden');
+            setTimeout(() => successEl.classList.add('hidden'), 3000);
+        }
+
+        function loadPreset(type) {
+            if (type === 'local') {
+                videoUrlInput.value = '/api/recordings/test.mp4';
+            } else if (type === 'api') {
+                videoUrlInput.value = `${API_URL}/api/recordings/stream/test.mp4`;
+            }
+        }
+
+        function loadVideo() {
+            const url = videoUrlInput.value.trim();
+            if (!url) {
+                showError('Введите URL видео');
+                return;
+            }
+
+            try {
+                const videoUrl = url.startsWith('http') ? url : `${API_URL}${url}`;
+                
+                videoPlayer.src = videoUrl;
+                videoPlayer.load();
+
+                document.getElementById('infoSource').textContent = url;
+
+                videoPlayer.addEventListener('loadedmetadata', () => {
+                    showSuccess('Видео загружено успешно');
+                    document.getElementById('infoDuration').textContent = formatDuration(videoPlayer.duration);
+                    document.getElementById('infoResolution').textContent = `${videoPlayer.videoWidth}x${videoPlayer.videoHeight}`;
+                }, { once: true });
+
+                videoPlayer.addEventListener('error', () => {
+                    showError('Ошибка загрузки видео: ' + (videoPlayer.error?.message || 'Неизвестная ошибка'));
+                }, { once: true });
+
+            } catch (error) {
+                showError('Ошибка: ' + error.message);
+            }
+        }
+
+        function formatDuration(seconds) {
+            if (!seconds || isNaN(seconds)) return '-';
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = Math.floor(seconds % 60);
+            if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const autoloadUrl = urlParams.get('url');
+        if (autoloadUrl) {
+            videoUrlInput.value = autoloadUrl;
+            loadVideo();
+        }
+    </script>
+</body>
+</html>
+
